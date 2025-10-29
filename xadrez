@@ -1,0 +1,93 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+void moverBispo(int x, int y, int dx, int dy) {
+    int novoX = x + dx;
+    int novoY = y + dy;
+
+    
+    if (novoX < 0 || novoX >= 8 || novoY < 0 || novoY >= 8)
+        return;
+
+    printf("(%d, %d)\n", novoX, novoY);
+    moverBispo(novoX, novoY, dx, dy); 
+}
+
+int main() {
+
+    printf("Esse programa mostra os movimentos da Torre, do Bispo, do Cavalo e da Rainha.\n\n");
+    printf("Um tabuleiro de xadrez tem 8 linhas e 8 colunas.\n");
+    printf("X é a linha e Y é a coluna.\n\n");
+    printf("Antes de começar, vamos falar como essas quatro peças funcionam.\n\n");
+
+    printf("A Torre se movimenta em linha reta, na horizontal ou vertical, quantas casas quiser.\n\n");
+    printf("O Bispo se movimenta nas diagonais quantas casas quiser.\n\n");
+    printf("O Cavalo se movimenta em forma de 'L' (duas casas em uma direção e uma em outra).\n\n");
+    printf("A Rainha combina o movimento da Torre e do Bispo.\n\n");
+
+    int x = 3, y = 3; 
+
+    
+    printf("Movimentos da Torre a partir de (%d, %d):\n", x, y);
+    for (int i = 0; i < 8; i++) {
+        if (i != y)
+            printf("(%d, %d)\n", x, i);
+    }
+
+    for (int i = 0; i < 8; i++) {
+        if (i != x)
+            printf("(%d, %d)\n", i, y);
+    }
+
+    printf("\n");
+
+    
+    printf("Movimentos do Bispo a partir de (%d, %d):\n", x, y);
+    moverBispo(x, y, 1, 1);
+    moverBispo(x, y, 1, -1);
+    moverBispo(x, y, -1, 1);
+    moverBispo(x, y, -1, -1);
+    printf("\n");
+
+    
+    printf("Movimentos do Cavalo a partir de (%d, %d):\n", x, y);
+    for (int dx = -2; dx <= 2; dx++) {
+        for (int dy = -2; dy <= 2; dy++) {
+            if ((abs(dx) == 2 && abs(dy) == 1) || (abs(dx) == 1 && abs(dy) == 2)) {
+                int novoX = x + dx;
+                int novoY = y + dy;
+                if (novoX >= 0 && novoX < 8 && novoY >= 0 && novoY < 8)
+                    printf("(%d, %d)\n", novoX, novoY);
+            }
+        }
+    }
+    printf("\n");
+
+    
+    printf("Movimentos da Rainha a partir de (%d, %d):\n", x, y);
+
+    
+    int i = x + 1, j = y + 1;
+    do {
+        if (i >= 8 || j >= 8) break;
+        printf("(%d, %d)\n", i, j);
+        i++; j++;
+    } while (i < 8 && j < 8);
+
+    
+    i = 0;
+    while (i < 8) {
+        if (i != y)
+            printf("(%d, %d)\n", x, i);
+        i++;
+    }
+
+    
+    for (i = 0; i < 8; i++) {
+        if (i != x)
+            printf("(%d, %d)\n", i, y);
+    }
+
+    printf("\nPrograma finalizado.\n");
+    return 0;
+}
